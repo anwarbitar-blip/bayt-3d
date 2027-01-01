@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>بيت أنور 3D</title>
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="icon.svg">
+<style>
+:root{--ink:#22241f;--pa:#f6f1e4;--ol:#56643a;--ln:#d9d0ba;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#b9c9d6;color:var(--ink);overflow:hidden}
+#view{position:fixed;inset:0}canvas{display:block;touch-action:none;outline:0;user-select:none;-webkit-user-select:none}
+button{font:inherit;font-size:14px;min-height:40px;padding:0 13px;border:1px solid var(--ln);border-radius:9px;background:var(--pa);color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--ol)}button:focus-visible{outline:3px solid var(--ol);outline-offset:2px}button[aria-pressed=true]{background:var(--ol);border-color:var(--ol);color:#fff}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}.row::-webkit-scrollbar{display:none}
+#bar{position:fixed;inset-inline:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:6px;background:linear-gradient(transparent,rgba(28,32,24,.5))}
+#bar .row{max-width:100%;width:max-content;margin-inline:auto}#top{position:fixed;top:calc(10px + env(safe-area-inset-top));inset-inline:10px;display:flex;justify-content:space-between;align-items:start;gap:8px;pointer-events:none}#top>*{pointer-events:auto}
+#tip{background:rgba(28,32,24,.72);color:#fff;border-radius:9px;padding:8px 12px;font-size:13px;line-height:1.5;max-width:min(360px,58vw)}#where{font-weight:700;color:#fff;text-shadow:0 1px 5px #000;font-size:17px}
+#stick{display:none;position:fixed;left:18px;bottom:calc(122px + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;background:rgba(246,241,228,.28);border:2px solid rgba(246,241,228,.65);touch-action:none}#stick i{position:absolute;inset:32px;border-radius:50%;background:var(--pa)}
+#b-door{position:fixed;right:18px;bottom:calc(150px + env(safe-area-inset-bottom));min-height:50px;font-size:16px;font-weight:700;background:var(--ol);color:#fff;border-color:#fff}
+@media(pointer:coarse){.walk #stick{display:block}}
+.lab{position:absolute;top:0;left:0;background:rgba(246,241,228,.94);border-radius:7px;padding:4px 8px;font-size:12px;text-align:center;line-height:1.35;white-space:nowrap}.lab span{display:block}.lab.s{padding:1px 5px;font-size:11px}#labels{position:fixed;inset:0;pointer-events:none;direction:ltr;overflow:hidden}
+#load{position:fixed;inset:0;background:var(--pa);display:grid;place-content:center;gap:12px;text-align:center;padding:24px;transition:opacity .5s}#load h1{margin:0;font-size:26px}#load u{display:block;width:220px;height:5px;border-radius:3px;background:var(--ln);margin:auto;overflow:hidden}#lb{display:block;height:100%;width:3%;background:var(--ol);transition:width .3s}.ready #load{opacity:0;pointer-events:none}
+</style></head><body>
+<div id="view"></div><div id="labels"></div>
+<div id="top"><div id="tip"></div><div id="where" aria-live="polite"></div></div>
+<button id="b-door" hidden>افتح الباب</button><div id="stick" aria-label="المشي"><i></i></div>
+<div id="bar"><div class="row" id="rooms" aria-label="روح على"></div>
+<div class="row"><button id="b-out" aria-pressed="true">من برّا</button><button id="b-in" aria-pressed="false">امشِ جوّا</button><button id="b-roof" aria-pressed="false">بدون سقف</button><button id="b-col" aria-pressed="false">الأعمدة بس</button><button id="b-meas" aria-pressed="false">القياسات</button><button id="b-inv">اقلب السحب</button><button id="b-alld">كل الأبواب</button><button data-tod="day" aria-pressed="true">نهار</button><button data-tod="sunset" aria-pressed="false">غروب</button><button data-tod="night" aria-pressed="false">ليل</button></div></div>
+<div id="load"><h1>بيت أنور</h1><div id="lt">عم نفتح البيت</div><u><i id="lb"></i></u></div>
+<script type="module" src="app.js"></script></body></html>
